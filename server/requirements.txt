@@ -1,0 +1,15 @@
+# Bug Triage OpenEnv — server dependencies
+# Pinned for reproducible Docker builds on HF Spaces
+
+# OpenEnv core framework
+openenv-core>=0.2.1
+
+# Web server
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+
+# Data validation
+pydantic>=2.6.0
+
+# LLM client (for inference.py)
+openai>=1.25.0

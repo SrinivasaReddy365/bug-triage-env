@@ -1,0 +1,45 @@
+name: bug-triage-env
+version: "1.0.0"
+description: >
+  A real-world OpenEnv RL environment where an AI agent learns to triage
+  software bugs: classify severity, identify root causes, and validate code
+  patches. Three tasks (easy→medium→hard) with deterministic graders and
+  partial-progress reward signals. No external data downloads required.
+author: Seelam Srinivasa Reddy
+tags:
+  - openenv
+  - productivity
+  - workflow
+  - bug-triage
+  - software-engineering
+  - agents
+tasks:
+  - name: severity_classification
+    difficulty: easy
+    description: >
+      Classify bug severity as critical/high/medium/low from a bug report.
+      Grader: exact match=1.0, adjacent level=0.5, otherwise 0.0
+  - name: root_cause_identification
+    difficulty: medium
+    description: >
+      Identify the responsible software component and root cause from a bug
+      report with stack trace. Grader: component exact match (0.5) + cause
+      keyword overlap (0.5).
+  - name: patch_validation
+    difficulty: hard
+    description: >
+      Write a corrected Python function that fixes a described bug and passes
+      all test assertions. Grader: tests_passed / total_tests (0.0-1.0).
+action_space:
+  type: structured_json
+  description: >
+    JSON object with task-specific fields. Task 0: {severity}. Task 1:
+    {component, cause}. Task 2: {patch}.
+observation_space:
+  type: structured_json
+  description: >
+    JSON object containing task_id, task_name, bug_report, optional
+    stack_trace, code_snippet, test_cases, step_count, done, reward, info.
+reward_range: [0.0, 1.0]
+max_steps: 1
+sdk_version: ">=0.2.1"
